@@ -1,173 +1,137 @@
-# Typelin 的技術空間
+<div align="center">
 
-![網站預覽](public/images/preview.png)
+# Typelin Blog
 
-> 一個基於 Astro 構建的現代化個人部落格，專注於技術分享與實踐。
+**Personal tech blog built with Astro, customised from Fuwari.**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Deployed on Cloudflare Pages](https://img.shields.io/badge/Deployed%20on-Cloudflare%20Pages-orange)](https://pages.cloudflare.com/)
 [![Site](https://img.shields.io/badge/site-typelin.me-1f6feb)](https://typelin.me)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+![Astro 7](https://img.shields.io/badge/Astro-7-bc52ee)
+![Svelte 5](https://img.shields.io/badge/Svelte-5-ff3e00)
+![Tailwind CSS 3](https://img.shields.io/badge/Tailwind%20CSS-3-38bdf8)
+![Cloudflare Pages](https://img.shields.io/badge/Cloudflare-Pages-f38020)
 
-## 特色
+[Live site](https://typelin.me) · [正體中文](README.zh-TW.md) · [Features](#features) · [Getting started](#getting-started)
 
-- 基於 Astro 5.0+ 構建，效能卓越
-- 完全響應式設計，支援行動裝置
-- 支援深色/淺色主題切換
-- 支援 Markdown 格式 + KaTeX 數學公式
-- **三欄式佈局** (2XL 屏幕以上啟用)
-- **黏性目錄 (Sticky TOC)**
-- **可收折側邊小工具 (Collapsible Widgets)**
-- 內建搜尋功能
-- 文章閱讀時間統計
-- 標籤和分類系統
-- SEO 優化
-- 邊緣計數系統 (Cloudflare Workers + D1)
-- 隨機背景圖 API 整合
+</div>
 
----
+![Site preview](public/images/preview.png)
 
-## 技術棧
+## Overview
 
-| 分類 | 技術 |
-|------|------|
-| 框架 | Astro 5.x |
-| 樣式 | Tailwind CSS |
-| 互動 | Svelte |
-| 部署 | Cloudflare Pages |
-| 計數 | Cloudflare Workers + D1 |
-| 動畫 | Swup.js |
-| 程式碼高亮 | Expressive Code |
+The source of [typelin.me](https://typelin.me), a Traditional Chinese blog on AI models, frontend engineering, embedded systems and coursework. It is based on the [Fuwari](https://github.com/saicaca/fuwari) Astro theme and reworked into a three-column layout with collapsible widgets, an edge-hosted view counter and several custom pages.
 
----
+## Contents
 
-## 部署指南
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Deployment](#deployment)
+- [Project structure](#project-structure)
+- [Changes from upstream](#changes-from-upstream)
+- [Acknowledgements](#acknowledgements)
+- [License](#license)
 
-### 1. 取得原始碼
+## Features
+
+- **Three-column layout** on 2XL screens, with a sticky table of contents
+- **Collapsible sidebar widgets**: profile, categories, tags, calendar, schedule, time and weather
+- **Markdown with KaTeX** math and Expressive Code syntax highlighting
+- **Full-text search**, reading time, tags and four category pillars
+- **Light and dark themes** with an adjustable theme hue
+- **Smooth page transitions** powered by Swup
+- **Edge view counter** on Cloudflare Workers and D1
+- **SEO**: sitemap, RSS feed and `robots.txt`
+
+## Tech stack
+
+| Layer | Implementation |
+| --- | --- |
+| Framework | Astro 7 |
+| Interactive islands | Svelte 5 |
+| Styling | Tailwind CSS 3 |
+| Page transitions | Swup |
+| Code blocks | Expressive Code |
+| Math | KaTeX |
+| Lint and format | Biome |
+| Hosting | Cloudflare Pages |
+| View counter | Cloudflare Workers + D1 |
+
+## Getting started
+
+**Prerequisites:** Node.js 22.12+ and pnpm 9 (enabled through Corepack).
 
 ```bash
 git clone https://github.com/Typelin/fuwari.git
 cd fuwari
 corepack enable
 pnpm install
+pnpm dev                      # http://localhost:4321/
 ```
 
-### 2. 本地開發
+| Script | Description |
+| --- | --- |
+| `pnpm dev` | Start the dev server |
+| `pnpm build` | Build the static site into `dist/` |
+| `pnpm preview` | Serve the production build locally |
+| `pnpm type-check` | Run `astro check` |
+| `pnpm verify` | Type-check, build and check every internal link in the output |
+| `pnpm new-post <slug>` | Create a new post skeleton |
+| `pnpm lint` / `pnpm format` | Check or format `src/` with Biome |
 
-```bash
-pnpm dev
-```
+## Deployment
 
-### 3. 部署到 Cloudflare Pages
+The site is deployed by Cloudflare Pages on every push to `main`.
 
-1. 登入 [Cloudflare Dashboard](https://dash.cloudflare.com/)
-2. 進入 **Workers & Pages** → **Create** → **Pages**
-3. 連接 GitHub 儲存庫
-4. 設定：
-   - **Build command**: `pnpm build`
-   - **Build output directory**: `dist`
-   - **Node.js version**: `22.12` 或以上
-5. 點擊 Deploy
+| Setting | Value |
+| --- | --- |
+| Build command | `pnpm build` |
+| Build output directory | `dist` |
+| Node.js version | `22.12` or later |
 
-### 4. 自訂域名
+To run your own copy, update `site` in `astro.config.mjs` and `siteConfig`, `profileConfig` and `cfCounterUrl` in `src/config.ts`, then replace the posts in `src/content/posts/`. The view counter is optional and requires a separately deployed Worker with a D1 database.
 
-在 Cloudflare Pages 設定中添加自訂域名，並確保 DNS 已正確指向。
+## Project structure
 
----
-
-## 相較於原版的改動
-
-本專案 fork 自 [Misakimei233/fuwari](https://github.com/Misakimei233/fuwari)，其上游為 [saicaca/fuwari](https://github.com/saicaca/fuwari) 與 [afoim/fuwari](https://github.com/afoim/fuwari)，進行了以下客製化：
-
-### 配置變更 (`src/config.ts`)
-
-| 項目 | 原版 | 本專案 |
-|------|------|--------|
-| 網站標題 | Fuwari | Typelin Blog |
-| 語言 | en | zh_TW (繁體中文) |
-| 佈局 | 兩欄式 | **三欄式 (含 Sticky TOC)** |
-| 側邊欄 | 固定顯示 | **側邊小工具可點擊收折** |
-| 分類體系 | 自由分類 | **四大主題柱：技術、課業、生活、公告** |
-| Banner | 啟用 | 停用 |
-| 隨機背景圖 | 無 | 啟用 (`pic.acofork.com`) |
-| 官方網站彈窗 | 啟用 | 停用 |
-| Umami 統計 | 啟用 | 停用 (改用 CF Workers) |
-
-### 新增功能
-
-- **Cloudflare Workers 計數器**: 自建邊緣計數系統，使用 D1 資料庫
-- **隨機背景圖**: 整合 `pic.acofork.com` API
-- **Discord 複製功能**: 點擊 Discord 圖示複製用戶名
-- **KaTeX 數學公式**: 支援 LaTeX 語法
-
-### UI 調整
-
-- 側邊欄類別與標籤組件樣式
-- 回到頂部按鈕支援移動端
-- 頁腳資訊客製化
-- 文章授權聲明區塊
-
----
-
-## 專案結構
-
-```
-├── public/                 # 靜態資源
-│   ├── images/             # 圖片資源
-│   ├── favicon/            # 網站圖示
-│   └── _redirects          # Cloudflare 重定向規則
+```text
+fuwari/
 ├── src/
-│   ├── components/         # Astro/Svelte 元件
-│   ├── content/
-│   │   ├── posts/          # 部落格文章 (Markdown)
-│   │   └── assets/         # 文章內嵌圖片
-│   ├── layouts/            # 頁面佈局
-│   ├── pages/              # 路由頁面
-│   ├── plugins/            # Remark/Rehype 插件
-│   └── config.ts           # 網站配置
-├── astro.config.mjs        # Astro 配置
-└── package.json
+│   ├── components/           # Astro and Svelte components (navbar, search, widgets)
+│   │   └── widget/           # Sidebar widgets: profile, categories, tags, TOC, calendar
+│   ├── content/posts/        # Blog posts (Markdown)
+│   ├── layouts/              # Page layouts
+│   ├── pages/                # Routes: posts, archive, about, schedule, friends, RSS
+│   ├── plugins/              # Remark and Rehype plugins
+│   └── config.ts             # Site configuration
+├── public/                   # Static assets, favicons, _headers, _redirects
+├── scripts/                  # Authoring, link checking and browser verification scripts
+├── docs/maintenance/         # Maintenance notes
+└── astro.config.mjs
 ```
 
----
+## Changes from upstream
 
-## 注意事項
+Forked from [Misakimei233/fuwari](https://github.com/Misakimei233/fuwari), which builds on [saicaca/fuwari](https://github.com/saicaca/fuwari) and [afoim/fuwari](https://github.com/afoim/fuwari).
 
-### 部署前必做
+| Area | Upstream | This project |
+| --- | --- | --- |
+| Language | English | Traditional Chinese (`zh_TW`) |
+| Layout | Two columns | Three columns with sticky TOC |
+| Sidebar | Always expanded | Collapsible widgets |
+| Categories | Free-form | Four pillars: tech, coursework, life, announcements |
+| Banner | Enabled | Disabled |
+| Background | None | Random background image |
+| Analytics | Umami | Self-hosted counter on Cloudflare Workers + D1 |
+| Pages | Home, archive, about | Adds schedule, calendar, friends and sponsors |
 
-1. **修改 `astro.config.mjs`**:
-   ```js
-   site: "https://你的域名.com",
-   ```
+Other changes include a Discord handle copy button, a mobile back-to-top button, a customised footer and a per-post license notice.
 
-2. **修改 `src/config.ts`**:
-   - 更新 `siteConfig.title`、`subtitle`、`description`
-   - 更新 `profileConfig` 中的個人資訊
-   - 更新 `cfCounterUrl` 為你的 Workers URL (如有使用)
+## Acknowledgements
 
-3. **清理範例文章**:
-   - 刪除 `src/content/posts/` 中的範例文章
-   - 添加你自己的文章
+- [saicaca/fuwari](https://github.com/saicaca/fuwari): the original Astro blog theme
+- [afoim/fuwari](https://github.com/afoim/fuwari): the approach behind the edge view counter
+- [Misakimei233/fuwari](https://github.com/Misakimei233/fuwari): the fork this repository is based on
 
-### Workers 計數器 (可選)
+## License
 
-如需使用邊緣計數功能，需另外部署 Cloudflare Workers：
-
-1. 創建 D1 資料庫
-2. 部署 Workers 腳本
-3. 在 `src/config.ts` 設定 `cfCounterUrl`
-
----
-
-## 特別感謝
-
-本專案的誕生離不開以下開源專案的支持：
-
-- [saicaca/fuwari](https://github.com/saicaca/fuwari) - 優秀的 Astro 部落格模板
-- [afoim/fuwari](https://github.com/afoim/fuwari) - 提供邊緣計數實現思路
-- [Misakimei233/fuwari](https://github.com/Misakimei233/fuwari) - 本專案直接 fork 的版本
-
----
-
-## 授權
-
-本專案採用 [MIT License](LICENSE) 授權。
+The code is released under the [MIT License](LICENSE), inherited from the upstream theme. Blog posts and their images under `src/content/` are not covered by the MIT License; they are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), as stated on each post.
