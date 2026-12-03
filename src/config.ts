@@ -144,7 +144,7 @@ export const umamiConfig: UmamiConfig = {
 };
 
 // Cloudflare Workers 計數器配置
-export const cfCounterUrl = "https://counter.typelin.me"; // 已完成對接
+export const cfCounterUrl = "https://counter.typelin.me";
 export const counterDevMode = false; // [開發者模式] 開啟時無視 24 小時限制，每次刷新都會計入訪客
 
 export const expressiveCodeConfig: ExpressiveCodeConfig = {
