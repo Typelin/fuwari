@@ -4,28 +4,29 @@
 
 > 一個基於 Astro 構建的現代化個人部落格，專注於技術分享與實踐。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/afoim/fuwari/blob/main/LICENSE)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Deployed on Cloudflare Pages](https://img.shields.io/badge/Deployed%20on-Cloudflare%20Pages-orange)](https://pages.cloudflare.com/)
+[![Site](https://img.shields.io/badge/site-typelin.me-1f6feb)](https://typelin.me)
 
-## ✨ 特色
+## 特色
 
-- 🚀 基於 Astro 5.0+ 構建，效能卓越
-- 📱 完全響應式設計，支援行動裝置
-- 🌙 支援深色/淺色主題切換
-- 📝 支援 Markdown 格式 + KaTeX 數學公式
-- 🏗️ **三欄式佈局** (2XL 屏幕以上啟用)
-- 📌 **黏性目錄 (Sticky TOC)**
-- 🗗 **可收折側邊小工具 (Collapsible Widgets)**
-- 🔍 內建搜尋功能
-- 📊 文章閱讀時間統計
-- 🏷️ 標籤和分類系統
-- 📈 SEO 優化
-- 📡 邊緣計數系統 (Cloudflare Workers + D1)
-- 🖼️ 隨機背景圖 API 整合
+- 基於 Astro 5.0+ 構建，效能卓越
+- 完全響應式設計，支援行動裝置
+- 支援深色/淺色主題切換
+- 支援 Markdown 格式 + KaTeX 數學公式
+- **三欄式佈局** (2XL 屏幕以上啟用)
+- **黏性目錄 (Sticky TOC)**
+- **可收折側邊小工具 (Collapsible Widgets)**
+- 內建搜尋功能
+- 文章閱讀時間統計
+- 標籤和分類系統
+- SEO 優化
+- 邊緣計數系統 (Cloudflare Workers + D1)
+- 隨機背景圖 API 整合
 
 ---
 
-## 🛠️ 技術棧
+## 技術棧
 
 | 分類 | 技術 |
 |------|------|
@@ -39,20 +40,21 @@
 
 ---
 
-## 🚀 部署指南
+## 部署指南
 
-### 1. Fork 專案
+### 1. 取得原始碼
 
 ```bash
 git clone https://github.com/Typelin/fuwari.git
 cd fuwari
-npm install
+corepack enable
+pnpm install
 ```
 
 ### 2. 本地開發
 
 ```bash
-npm run dev
+pnpm dev
 ```
 
 ### 3. 部署到 Cloudflare Pages
@@ -61,9 +63,9 @@ npm run dev
 2. 進入 **Workers & Pages** → **Create** → **Pages**
 3. 連接 GitHub 儲存庫
 4. 設定：
-   - **Build command**: `npm run build`
+   - **Build command**: `pnpm build`
    - **Build output directory**: `dist`
-   - **Node.js version**: `18` 或以上
+   - **Node.js version**: `22.12` 或以上
 5. 點擊 Deploy
 
 ### 4. 自訂域名
@@ -72,9 +74,9 @@ npm run dev
 
 ---
 
-## � 相較於原版的改動
+## 相較於原版的改動
 
-本專案基於 [saicaca/fuwari](https://github.com/saicaca/fuwari) 和 [afoim/fuwari](https://github.com/afoim/fuwari)，進行了以下客製化：
+本專案 fork 自 [Misakimei233/fuwari](https://github.com/Misakimei233/fuwari)，其上游為 [saicaca/fuwari](https://github.com/saicaca/fuwari) 與 [afoim/fuwari](https://github.com/afoim/fuwari)，進行了以下客製化：
 
 ### 配置變更 (`src/config.ts`)
 
@@ -106,7 +108,7 @@ npm run dev
 
 ---
 
-## �📁 專案結構
+## 專案結構
 
 ```
 ├── public/                 # 靜態資源
@@ -128,7 +130,7 @@ npm run dev
 
 ---
 
-## ⚠️ 注意事項
+## 注意事項
 
 ### 部署前必做
 
@@ -156,15 +158,16 @@ npm run dev
 
 ---
 
-## 🙏 特別感謝
+## 特別感謝
 
 本專案的誕生離不開以下開源專案的支持：
 
 - [saicaca/fuwari](https://github.com/saicaca/fuwari) - 優秀的 Astro 部落格模板
 - [afoim/fuwari](https://github.com/afoim/fuwari) - 提供邊緣計數實現思路
+- [Misakimei233/fuwari](https://github.com/Misakimei233/fuwari) - 本專案直接 fork 的版本
 
 ---
 
-## 📄 授權
+## 授權
 
 本專案採用 [MIT License](LICENSE) 授權。
